@@ -1,0 +1,19 @@
+services:
+  bot-pje:
+    build: .
+    container_name: bot_pje_advocacia
+    restart: always
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./logs:/app/logs
+      - ./downloads:/app/downloads
+    environment:
+      - TZ=America/Belem
+      - PYTHONUNBUFFERED=1
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080')"]
+      interval: 40s
+      timeout: 30s
+      retries: 3
+      start_period: 15s

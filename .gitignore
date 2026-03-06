@@ -1,0 +1,10 @@
+.env
+credentials.json
+__pycache__/
+venv/
+.venv/
+*.log
+chromedriver
+geckodriver
+*.pdf
+temp/
